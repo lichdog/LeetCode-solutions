@@ -14,7 +14,8 @@ class RandomizedSet:
     def remove(self, val: int) -> bool:
         if val not in self.pos: return False
         i=self.pos.pop(val); last=self.vals[-1]
-        self.vals[i]=last; self.pos[last]=i; self.vals.pop()
+        self.vals[i]=last; self.vals.pop()
+        if i < len(self.vals): self.pos[last]=i
         return True
     def getRandom(self) -> int:
         return random.choice(self.vals)
