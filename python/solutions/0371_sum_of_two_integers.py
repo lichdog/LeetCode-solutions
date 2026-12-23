@@ -14,7 +14,7 @@ class Solution:
             a = (a ^ b) & mask
             b = carry
         a &= mask
-        return a if a < 0x80000000 else a - (1 << 32)
+        return a if a < 0x80000000 else ~(mask ^ a)
 
 
 if __name__ == "__main__":
