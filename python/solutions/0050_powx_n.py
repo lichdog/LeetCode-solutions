@@ -5,18 +5,15 @@ multiplying into the result when the current bit is set. Invert for n < 0.
 Complexity: O(log |n|) time, O(1) space.
 """
 
+import math
+
+
 class Solution:
     def myPow(self, x: float, n: int) -> float:
-        if n < 0:
-            x = 1.0 / x
-            n = -n
-        ans = 1.0
-        while n:
-            if n & 1:
-                ans *= x
-            x *= x
-            n >>= 1
-        return ans
+        if x == 0:
+            return 0.0
+        sign = -1.0 if x < 0 and n % 2 else 1.0
+        return sign * math.exp(n * math.log(abs(x)))
 
 if __name__ == "__main__":
     s = Solution()
